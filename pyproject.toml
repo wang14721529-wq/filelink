@@ -9,6 +9,7 @@ description = "Cross-platform LAN file transfer with UDP peer discovery, resumab
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+authors = [{ name = "wang14721529-wq" }]
 keywords = ["lan", "file-transfer", "p2p", "udp-discovery", "resumable", "sha256", "pyqt6"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
@@ -20,6 +21,11 @@ classifiers = [
   "Topic :: System :: Networking",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/wang14721529-wq/filelink"
+Repository = "https://github.com/wang14721529-wq/filelink"
+Issues = "https://github.com/wang14721529-wq/filelink/issues"
 
 [project.optional-dependencies]
 gui = ["PyQt6>=6.5", "qrcode>=7.4"]
