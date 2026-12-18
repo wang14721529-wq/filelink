@@ -124,7 +124,7 @@ def safe_rel_path(rel: str | None) -> str | None:
     parts = [
         p
         for p in raw.split("/")
-        if p and p not in (".", "..") and ":" not in p and "\x00" not in p
+        if p and p.strip() not in ("", ".", "..") and ":" not in p and "\x00" not in p
     ]
     if not parts:
         return None
