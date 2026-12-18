@@ -273,7 +273,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(
                 self,
                 "Listen Failed",
-                f"Failed to listen on TCP port {self.transfer_port}; send-only mode:\n{exc}",
+                f"Failed to listen on TCP port {self.transfer_port}; switching to send-only mode.\n{exc}",
             )
         self.lbl_self.setText(
             f"This device: {device_name()} ({primary_ip()})  Port {self.transfer_port}"
