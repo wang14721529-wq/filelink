@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filelink"
+version = "1.0.0"
+description = "Cross-platform LAN file transfer with UDP peer discovery, resumable chunked TCP transfers, and end-to-end SHA-256 verification."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["lan", "file-transfer", "p2p", "udp-discovery", "resumable", "sha256", "pyqt6"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX",
+  "Operating System :: MacOS",
+  "Environment :: Console",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyQt6>=6.5", "qrcode>=7.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+filelink = "filelink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

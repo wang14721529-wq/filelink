@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.filelink/
+.filelink_history.json
+.filelink_id
+*.part
+*.log
+*.exe
+*.apk
+*.db
