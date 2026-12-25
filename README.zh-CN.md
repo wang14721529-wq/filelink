@@ -1,6 +1,7 @@
 # filelink
 
 [![CI](https://github.com/wang14721529-wq/filelink/actions/workflows/ci.yml/badge.svg)](https://github.com/wang14721529-wq/filelink/actions)
+[![PyPI](https://img.shields.io/pypi/v/filelink.svg)](https://pypi.org/project/filelink/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | **简体中文**
@@ -30,10 +31,13 @@
 
 ```bash
 # 核心库 + 命令行工具（零第三方依赖）
-pip install .
+pip install filelink
 
 # 安装含 PyQt6 桌面端与二维码支持
-pip install ".[gui]"
+pip install "filelink[gui]"
+
+# 或从本地源码安装
+pip install .
 ```
 
 ## 用法
@@ -68,7 +72,7 @@ filelink gui --selftest
 ### 作为 Python 库使用
 
 ```python
-from filelink import Receiver, Sender
+from filelink import Receiver, Sender, Discovery
 
 with Receiver("./received", port=51201) as recv:
     result = Sender("127.0.0.1", recv.actual_port, [("local.bin", "local.bin")]).run()
@@ -103,6 +107,13 @@ pytest -q
 ```
 
 测试套件涵盖帧编解码、路径穿越防护、本机回环 UDP 双端发现、多文件/目录 TCP 传输、暂停与断点续传、带外取消、SHA-256 篡改检测、重名处理及 CLI 端到端测试。
+
+## 路线图（Roadmap）
+
+对应追踪于 [GitHub Issues](https://github.com/wang14721529-wq/filelink/issues)：
+
+- [#1](https://github.com/wang14721529-wq/filelink/issues/1) — 可选配对码（PIN）与 TLS 加密的 v2 握手协议（用于非可信网络）
+- [#2](https://github.com/wang14721529-wq/filelink/issues/2) — 通过 GitHub Actions 自动打包发布免安装 Windows EXE
 
 ## 许可证
 

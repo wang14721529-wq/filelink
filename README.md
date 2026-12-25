@@ -1,6 +1,7 @@
 # filelink
 
 [![CI](https://github.com/wang14721529-wq/filelink/actions/workflows/ci.yml/badge.svg)](https://github.com/wang14721529-wq/filelink/actions)
+[![PyPI](https://img.shields.io/pypi/v/filelink.svg)](https://pypi.org/project/filelink/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -30,10 +31,13 @@ Moving large videos, photo batches, or nested folders between machines on the sa
 
 ```bash
 # Core library + CLI (no third-party dependencies)
-pip install .
+pip install filelink
 
 # With optional PyQt6 desktop GUI + QR code support
-pip install ".[gui]"
+pip install "filelink[gui]"
+
+# Or install from local source
+pip install .
 ```
 
 ## Usage
@@ -103,6 +107,13 @@ pytest -q
 ```
 
 The test suite covers framing, path sanitization, real loopback UDP discovery, multi-file/folder TCP transfers, pause & resume, out-of-band cancel, SHA-256 tamper detection, filename collision handling, and CLI end-to-end execution.
+
+## Roadmap
+
+Tracked in [GitHub Issues](https://github.com/wang14721529-wq/filelink/issues):
+
+- [#1](https://github.com/wang14721529-wq/filelink/issues/1) — Opt-in v2 handshake with pairing PIN and TLS encryption for untrusted networks
+- [#2](https://github.com/wang14721529-wq/filelink/issues/2) — Publish standalone Windows EXE builds on GitHub Releases via PyInstaller
 
 ## License
 
