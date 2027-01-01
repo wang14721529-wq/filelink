@@ -48,8 +48,9 @@ pip install .
 # 1. 在接收端启动监听（默认 TCP 51201 + UDP 51200 广播发现）
 filelink receive --dir ./received
 
-# 2. 在发送端扫描局域网内的 FileLink 设备
+# 2. 在发送端扫描局域网内的 FileLink 设备（或查看本机全部局域网/VPN 地址）
 filelink discover --timeout 5
+filelink discover --local
 
 # 3. 发送单文件、多文件或整个目录（支持 host 或 host:port）
 filelink send 10.0.0.20 photo.jpg ./vacation_folder

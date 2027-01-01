@@ -110,3 +110,12 @@ def test_icon_module_imports_when_pyqt6_installed() -> None:
     from filelink import icon
 
     assert callable(icon.make_pixmap)
+
+
+def test_cli_discover_local_json(capsys) -> None:
+    import json
+
+    assert cli_main(["discover", "--local", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert isinstance(payload["local_ips"], list) and len(payload["local_ips"]) >= 1
+    assert "255.255.255.255" in payload["broadcast_targets"]

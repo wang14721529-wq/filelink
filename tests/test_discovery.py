@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 
-from filelink.discovery import Discovery, device_id
+from filelink.discovery import Discovery, device_id, local_ips
 from filelink.framing import PROTO_VERSION
 
 
@@ -105,3 +105,11 @@ def test_loopback_udp_discovery_between_two_peers() -> None:
             peer_b.stop()
     finally:
         peer_a.stop()
+
+
+def test_local_ips_deduplicates_and_excludes_loopback() -> None:
+    ips = local_ips()
+    assert len(ips) >= 1
+    assert len(ips) == len(set(ips))
+    if ips != ["127.0.0.1"]:
+        assert all(not ip.startswith("127.") for ip in ips)

@@ -16,14 +16,8 @@ from .framing import BEACON_INTERVAL, DISCOVER_PORT, PEER_TTL, PROTO_VERSION, TR
 
 
 def local_ips() -> list[str]:
-    """Return usable non-loopback local IPv4 addresses, falling back to loopback."""
+    """Return usable non-loopback local IPv4 addresses (LAN + VPN/Tailscale), falling back to loopback."""
     out: list[str] = []
-    try:
-        host = socket.gethostbyname(socket.gethostname())
-        if host and not host.startswith("127."):
-            out.append(host)
-    except OSError:
-        pass
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
             probe.connect(("8.8.8.8", 80))
@@ -31,6 +25,28 @@ def local_ips() -> list[str]:
             if ip and not ip.startswith("127."):
                 out.append(ip)
     except OSError:
+        pass
+    try:
+        hostname = socket.gethostname()
+        host = socket.gethostbyname(hostname)
+        if host and not host.startswith("127."):
+            out.append(host)
+        for info in socket.getaddrinfo(hostname, None, socket.AF_INET):
+            ip = str(info[4][0])
+            if ip and not ip.startswith("127.") and not ip.startswith("169.254."):
+                out.append(ip)
+    except OSError:
+        pass
+    try:
+        import psutil  # type: ignore[import-not-found]
+
+        for addrs in psutil.net_if_addrs().values():
+            for addr in addrs:
+                if getattr(addr, "family", None) == socket.AF_INET and addr.address:
+                    ip = str(addr.address)
+                    if not ip.startswith("127.") and not ip.startswith("169.254."):
+                        out.append(ip)
+    except Exception:
         pass
 
     seen: set[str] = set()

@@ -11,7 +11,7 @@ import time
 from typing import Sequence
 
 from . import __version__
-from .discovery import Discovery, device_name, primary_ip
+from .discovery import Discovery, broadcast_targets, device_name, local_ips, primary_ip
 from .framing import DISCOVER_PORT, TRANSFER_PORT, human_size, parse_address
 from .transfer import Receiver, Sender, collect_items
 
@@ -97,9 +97,11 @@ def _cmd_receive(args: argparse.Namespace) -> int:
                 flush=True,
             )
 
+    ips = local_ips()
+    extra = f" | all IPs: {', '.join(ips)}" if len(ips) > 1 else ""
     print(
         f"Listening on {args.host}:{receiver.actual_port} "
-        f"(LAN IP {primary_ip()}, saving to {save_dir})",
+        f"(LAN IP {ips[0]}{extra}, saving to {save_dir})",
         flush=True,
     )
     try:
@@ -180,6 +182,16 @@ def _cmd_send(args: argparse.Namespace) -> int:
 
 
 def _cmd_discover(args: argparse.Namespace) -> int:
+    if getattr(args, "local", False):
+        ips = local_ips()
+        bcasts = broadcast_targets()
+        if args.json:
+            print(json.dumps({"local_ips": ips, "broadcast_targets": bcasts}, ensure_ascii=False, indent=2))
+        else:
+            print("Local IPv4 addresses :", ", ".join(ips))
+            print("Broadcast targets    :", ", ".join(bcasts))
+        return 0
+
     disc = Discovery(
         port=args.port,
         discover_port=args.discover_port,
@@ -306,6 +318,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--discover-port", type=int, default=default_disc, help="UDP discovery port"
     )
     p_disc.add_argument("--name", default=None, help="Advertised device name")
+    p_disc.add_argument("--local", action="store_true", help="Print local LAN/VPN IPv4 addresses and exit")
     p_disc.add_argument("--json", action="store_true", help="Print JSON output")
     p_disc.set_defaults(func=_cmd_discover)
 

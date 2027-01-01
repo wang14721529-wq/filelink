@@ -48,8 +48,9 @@ pip install .
 # 1. Start receiving files on machine A (default TCP 51201 + UDP 51200 beacon)
 filelink receive --dir ./received
 
-# 2. Discover FileLink peers on the local network from machine B
+# 2. Discover FileLink peers on the local network from machine B (or list local LAN/VPN IPs)
 filelink discover --timeout 5
+filelink discover --local
 
 # 3. Send files or entire folders to a peer (host or host:port)
 filelink send 10.0.0.20 photo.jpg ./vacation_folder
